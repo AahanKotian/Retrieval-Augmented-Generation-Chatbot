@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocMind — Document Q&A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <div class="layout">
+
+    <!-- ── LEFT PANEL ─────────────────────────── -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-icon">◎</span>
+        <span class="brand-name">DocMind</span>
+      </div>
+
+      <p class="sidebar-tagline">Ask questions.<br />Get answers from <em>your</em> documents.</p>
+
+      <!-- Upload zone -->
+      <div class="upload-section">
+        <div class="upload-zone" id="upload-zone">
+          <div class="upload-icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 32V16M24 16L18 22M24 16L30 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 36C8 36 6 34.5 6 30C6 25.5 10 22 14 22C14.5 18 18 14 24 14C30 14 33.5 18 34 22C38 22 42 25.5 42 30C42 34.5 40 36 40 36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="upload-label">Drop PDF here</p>
+          <p class="upload-sub">or <label class="upload-link" for="file-input">browse files</label></p>
+          <p class="upload-types">PDF · TXT · MD · DOCX</p>
+          <input type="file" id="file-input" accept=".pdf,.txt,.md,.docx" hidden />
+        </div>
+
+        <!-- Upload progress -->
+        <div class="upload-progress" id="upload-progress" hidden>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <p class="progress-label" id="progress-label">Processing…</p>
+        </div>
+      </div>
+
+      <!-- Document list -->
+      <div class="doc-section" id="doc-section" hidden>
+        <h3 class="section-label">Documents</h3>
+        <div class="doc-list" id="doc-list"></div>
+      </div>
+
+      <!-- How it works -->
+      <div class="how-it-works">
+        <h3 class="section-label">How it works</h3>
+        <ol class="steps">
+          <li><span>1</span> PDF parsed into text chunks</li>
+          <li><span>2</span> Chunks embedded into vectors</li>
+          <li><span>3</span> Your question embedded too</li>
+          <li><span>4</span> Top-k similar chunks retrieved</li>
+          <li><span>5</span> LLM answers using those chunks</li>
+        </ol>
+      </div>
+    </aside>
+
+    <!-- ── RIGHT PANEL — CHAT ──────────────────── -->
+    <main class="chat-panel">
+
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <h1 id="chat-title">Select a document to begin</h1>
+          <div class="doc-meta" id="doc-meta" hidden>
+            <span id="meta-pages"></span>
+            <span class="sep">·</span>
+            <span id="meta-chunks"></span>
+            <span class="sep">·</span>
+            <span id="meta-type"></span>
+          </div>
+        </div>
+        <div class="header-badge" id="model-badge" hidden>
+          <span class="dot"></span>
+          <span id="model-name">—</span>
+        </div>
+      </header>
+
+      <!-- Messages -->
+      <div class="messages" id="messages">
+        <div class="empty-state" id="empty-state">
+          <p class="empty-icon">◎</p>
+          <p class="empty-title">Upload a document to start chatting</p>
+          <p class="empty-sub">Drop a PDF in the sidebar, then ask anything about it.</p>
+        </div>
+      </div>
+
+      <!-- Input bar -->
+      <div class="input-bar">
+        <textarea
+          id="message-input"
+          placeholder="Ask a question about the document…"
+          rows="1"
+          disabled
+        ></textarea>
+        <button class="send-btn" id="send-btn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 19V5M5 12L12 5L19 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+  </div><!-- /.layout -->
+
+  <!-- Source panel (slides in) -->
+  <div class="source-panel" id="source-panel" hidden>
+    <div class="source-header">
+      <h2>Source Passages</h2>
+      <button class="source-close" id="source-close">✕</button>
+    </div>
+    <div class="source-list" id="source-list"></div>
+  </div>
+  <div class="source-backdrop" id="source-backdrop" hidden></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
